@@ -120,8 +120,8 @@
           </div>
           <div class="win-chart">
             <div aria-hidden="true" class="chart-axis">
+              <span>100%</span>
               <span>50%</span>
-              <span>25%</span>
               <span>0%</span>
             </div>
             <div class="chart-main">

@@ -9,6 +9,22 @@
     PurpleCards: "Purple Cards",
   };
 
+  const categories = [
+    { name: Category.Wonder, field: "wonders" },
+    { name: Category.Coins, field: "coins" },
+    { name: Category.Military, field: "military" },
+    { name: Category.BlueCards, field: "blueCards" },
+    { name: Category.YellowCards, field: "yellowCards" },
+    { name: Category.Science, field: "science" },
+    { name: Category.PurpleCards, field: "purpleCards" },
+  ];
+
+  const games = window.dashboardGames;
+
+  if (!Array.isArray(games)) {
+    throw new Error("Game data is unavailable. Check that src/data.js loads first.");
+  }
+
   function getPlayers() {
     return [
       { id: "eugene", name: "Eugene", color: "#ad3c36" },
@@ -18,79 +34,134 @@
     ];
   }
 
+  function getCategoryPoints(playerResult, field) {
+    const points = playerResult && playerResult[field];
+    return Number.isFinite(points) ? points : 0;
+  }
+
+  function getTotalScore(playerResult) {
+    return categories.reduce(
+      (total, category) => total + getCategoryPoints(playerResult, category.field),
+      0,
+    );
+  }
+
+  function roundToOneDecimal(value) {
+    return Math.round((value + Number.EPSILON) * 10) / 10;
+  }
+
   function getCategoryScores() {
-    return [
-      {
-        name: Category.Wonder,
-        sharePercent: 21.4,
-        points: 110,
-        playerBarWidths: [72.1, 68.2, 81.3, 63.2],
-      },
-      {
-        name: Category.Coins,
-        sharePercent: 17.9,
-        points: 92,
-        playerBarWidths: [63.1, 55.1, 48.8, 71.8],
-      },
-      {
-        name: Category.Military,
-        sharePercent: 16.3,
-        points: 84,
-        playerBarWidths: [54.1, 70.9, 48.8, 43.1],
-      },
-      {
-        name: Category.BlueCards,
-        sharePercent: 14.6,
-        points: 75,
-        playerBarWidths: [49.5, 47.2, 40.7, 57.5],
-      },
-      {
-        name: Category.YellowCards,
-        sharePercent: 12.6,
-        points: 65,
-        playerBarWidths: [40.5, 39.4, 54.2, 34.5],
-      },
-      {
-        name: Category.Science,
-        sharePercent: 10.1,
-        points: 52,
-        playerBarWidths: [31.5, 31.5, 27.1, 46],
-      },
-      {
-        name: Category.PurpleCards,
-        sharePercent: 7,
-        points: 36,
-        playerBarWidths: [22.5, 21, 32.5, 17.2],
-      },
-    ];
+    const players = getPlayers();
+    const totalPoints = games.reduce(
+      (total, game) =>
+        total +
+        game.reduce(
+          (gameTotal, playerResult) => gameTotal + getTotalScore(playerResult),
+          0,
+        ),
+      0,
+    );
+
+    return categories.map((category) => {
+      const points = games.reduce(
+        (total, game) =>
+          total +
+          game.reduce(
+            (gameTotal, playerResult) =>
+              gameTotal + getCategoryPoints(playerResult, category.field),
+            0,
+          ),
+        0,
+      );
+      const playerBarWidths = players.map((player) =>
+        games.reduce((total, game) => {
+          const playerResult = game.find(
+            (result) => result.playerName === player.name,
+          );
+          return total + getCategoryPoints(playerResult, category.field);
+        }, 0),
+      );
+      const maxPlayerPoints = Math.max(0, ...playerBarWidths);
+
+      return {
+        name: category.name,
+        sharePercent:
+          totalPoints === 0 ? 0 : roundToOneDecimal((points / totalPoints) * 100),
+        points,
+        playerBarWidths: playerBarWidths.map((playerPoints) =>
+          maxPlayerPoints === 0
+            ? 0
+            : roundToOneDecimal((playerPoints / maxPlayerPoints) * 100),
+        ),
+      };
+    });
   }
 
   function getWinStats() {
     const players = getPlayers();
+    const winsByPlayer = new Map(players.map((player) => [player.id, 0]));
+
+    games.forEach((game) => {
+      const gameResults = game
+        .map((playerResult) => ({
+          player: players.find(
+            (candidate) => candidate.name === playerResult.playerName,
+          ),
+          score: getTotalScore(playerResult),
+        }))
+        .filter((result) => result.player);
+
+      if (gameResults.length === 0) {
+        return;
+      }
+
+      const winningScore = Math.max(...gameResults.map((result) => result.score));
+      const winners = gameResults.filter((result) => result.score === winningScore);
+      const winShare = 1 / winners.length;
+
+      winners.forEach(({ player }) => {
+        winsByPlayer.set(
+          player.id,
+          winsByPlayer.get(player.id) + winShare,
+        );
+      });
+    });
 
     return {
-      totalMatches: 50,
-      players: [
-        { ...players[0], winPercent: 33, barHeightPercent: 36, wins: 6 },
-        { ...players[1], winPercent: 33, barHeightPercent: 36, wins: 6 },
-        { ...players[2], winPercent: 33, barHeightPercent: 36, wins: 6 },
-        { ...players[3], winPercent: 33, barHeightPercent: 36, wins: 6 },
-      ],
+      totalMatches: games.length,
+      players: players.map((player) => {
+        const totalWins = winsByPlayer.get(player.id);
+        const wins = roundToOneDecimal(totalWins);
+        const winPercent =
+          games.length === 0
+            ? 0
+            : roundToOneDecimal((totalWins / games.length) * 100);
+
+        return {
+          ...player,
+          wins,
+          winPercent,
+          barHeightPercent: winPercent,
+        };
+      }),
     };
   }
 
   function getBestScore() {
+    const results = games.flat();
+    const bestResult = results.reduce((best, playerResult) => {
+      if (!best || getTotalScore(playerResult) > getTotalScore(best)) {
+        return playerResult;
+      }
+      return best;
+    }, null);
+
     return {
-      total: 148,
-      categories: [
-        { name: Category.Wonder, points: 32 },
-        { name: Category.Coins, points: 28 },
-        { name: Category.Military, points: 24 },
-        { name: Category.BlueCards, points: 22 },
-        { name: Category.YellowCards, points: 18 },
-        { name: Category.Science, points: 14 },
-        { name: Category.PurpleCards, points: 10 },
-      ],
+      total: getTotalScore(bestResult),
+      categories: categories.map((category) => ({
+        name: category.name,
+        points: getCategoryPoints(bestResult, category.field),
+      })),
     };
   }
 
