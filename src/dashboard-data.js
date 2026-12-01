@@ -96,31 +96,41 @@
     }).sort((first, second) => second.points - first.points);
   }
 
+  function getGameResults(game, players) {
+    return game
+      .map((playerResult) => ({
+        player: players.find(
+          (candidate) => candidate.name === playerResult.playerName,
+        ),
+        score: getTotalScore(playerResult),
+        coins: getCategoryPoints(playerResult, "coins"),
+      }))
+      .filter((result) => result.player);
+  }
+
+  function getGameWinners(gameResults) {
+    if (gameResults.length === 0) {
+      return [];
+    }
+
+    const winningScore = Math.max(...gameResults.map((result) => result.score));
+    const topScorers = gameResults.filter(
+      (result) => result.score === winningScore,
+    );
+    const winningCoins = Math.max(...topScorers.map((result) => result.coins));
+    return topScorers.filter((result) => result.coins === winningCoins);
+  }
+
   function getWinStats() {
     const players = getPlayers();
     const winsByPlayer = new Map(players.map((player) => [player.id, 0]));
 
     games.forEach((game) => {
-      const gameResults = game
-        .map((playerResult) => ({
-          player: players.find(
-            (candidate) => candidate.name === playerResult.playerName,
-          ),
-          score: getTotalScore(playerResult),
-          coins: getCategoryPoints(playerResult, "coins"),
-        }))
-        .filter((result) => result.player);
-
-      if (gameResults.length === 0) {
+      const winners = getGameWinners(getGameResults(game, players));
+      if (winners.length === 0) {
         return;
       }
 
-      const winningScore = Math.max(...gameResults.map((result) => result.score));
-      const topScorers = gameResults.filter(
-        (result) => result.score === winningScore,
-      );
-      const winningCoins = Math.max(...topScorers.map((result) => result.coins));
-      const winners = topScorers.filter((result) => result.coins === winningCoins);
       const winShare = 1 / winners.length;
 
       winners.forEach(({ player }) => {
@@ -151,6 +161,28 @@
     };
   }
 
+  function getLastGames() {
+    const players = getWinStats().players;
+    const recentGames = games.slice(-3).reverse().map((game) => {
+      const gameResults = getGameResults(game, players);
+      const winners = new Set(
+        getGameWinners(gameResults).map(({ player }) => player.id),
+      );
+      const scoreByPlayer = new Map(
+        gameResults.map(({ player, score }) => [player.id, score]),
+      );
+
+      return {
+        scores: players.map((player) => ({
+          points: scoreByPlayer.get(player.id) || 0,
+          isWinner: winners.has(player.id),
+        })),
+      };
+    });
+
+    return { players, games: recentGames };
+  }
+
   function getBestScore() {
     const results = games.flat();
     const bestResult = results.reduce((best, playerResult) => {
@@ -178,6 +210,7 @@
     getPlayers,
     getCategoryScores,
     getWinStats,
+    getLastGames,
     getBestScore,
   };
 })();

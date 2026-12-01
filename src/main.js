@@ -2,10 +2,12 @@
   const {
     getBestScore,
     getCategoryScores,
+    getLastGames,
     getWinStats,
   } = window.dashboardData;
   const categoryScores = getCategoryScores();
   const winStats = getWinStats();
+  const lastGames = getLastGames();
   const bestScore = getBestScore();
   const appRoot = document.getElementById("app");
 
@@ -167,10 +169,51 @@
           </div>
           <div class="best-score__divider"></div>
           <dl class="score-details">${scoreRows}</dl>
-          <div class="score-total">
-            <span>Total</span>
-            <strong>${bestScore.total}</strong>
-          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderLastGames() {
+    const playerHeaders = lastGames.players
+      .map((player) => `<th scope="col">${escapeHtml(player.name)}</th>`)
+      .join("");
+    const gameRows = lastGames.games
+      .map(
+        (game) => `
+          <tr>
+            ${game.scores
+              .map(
+                (score) => `
+                  <td aria-label="${score.isWinner ? "Winner, " : ""}${score.points} points">
+                    <span class="last-games__score${score.isWinner ? " last-games__score--winner" : ""}">
+                      ${score.points}
+                    </span>
+                  </td>
+                `,
+              )
+              .join("")}
+          </tr>
+        `,
+      )
+      .join("");
+
+    return `
+      <section
+        aria-labelledby="last-games-title"
+        class="panel last-games-panel"
+      >
+        <div class="panel__content">
+          <h2 class="panel__title" id="last-games-title">Last 3 games</h2>
+          <table
+            aria-label="Scores from the last three games"
+            class="last-games-table"
+          >
+            <thead>
+              <tr>${playerHeaders}</tr>
+            </thead>
+            <tbody>${gameRows}</tbody>
+          </table>
         </div>
       </section>
     `;
@@ -185,7 +228,10 @@
       <div class="dashboard-grid">
         ${renderCategoryBreakdown()}
         ${renderWinShare()}
-        ${renderBestResult()}
+        <div class="summary-column">
+          ${renderBestResult()}
+          ${renderLastGames()}
+        </div>
       </div>
     </main>
   `;
