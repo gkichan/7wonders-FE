@@ -81,13 +81,12 @@
           return total + getCategoryPoints(playerResult, category.field);
         }, 0),
       );
-
       return {
         name: category.name,
         sharePercent:
           totalPoints === 0 ? 0 : roundToOneDecimal((points / totalPoints) * 100),
         points,
-        playerShares: playerPoints.map((value, index) => ({
+        playerBars: playerPoints.map((value, index) => ({
           id: players[index].id,
           name: players[index].name,
           color: players[index].color,

@@ -2,10 +2,8 @@
   const {
     getBestScore,
     getCategoryScores,
-    getPlayers,
     getWinStats,
   } = window.dashboardData;
-  const players = getPlayers();
   const categoryScores = getCategoryScores();
   const winStats = getWinStats();
   const bestScore = getBestScore();
@@ -40,13 +38,15 @@
   function renderCategoryBreakdown() {
     const categoryRows = categoryScores
       .map((category) => {
-        const segments = category.playerShares
+        const bars = category.playerBars
           .map(
-            (share, index) => `
-              <span
-                class="score-track__fill"
-                style="background-color: ${escapeHtml(players[index].color)}; width: ${share.percentage}%"
-              ></span>
+            (player) => `
+              <span class="score-track">
+                <span
+                  class="score-track__fill"
+                  style="background-color: ${escapeHtml(player.color)}; width: ${player.percentage}%"
+                ></span>
+              </span>
             `,
           )
           .join("");
@@ -54,9 +54,7 @@
         return `
           <div class="category-row">
             <span class="category-row__name">${escapeHtml(category.name)}</span>
-            <div aria-hidden="true" class="category-row__bars">
-              <span class="score-track">${segments}</span>
-            </div>
+            <div aria-hidden="true" class="category-row__bars">${bars}</div>
             <span class="category-row__value">
               <strong>${formatPercent(category.sharePercent)}</strong>
               <small>${category.points} pts</small>
