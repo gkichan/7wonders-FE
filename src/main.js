@@ -2,10 +2,8 @@
   const {
     getBestScore,
     getCategoryScores,
-    getPlayers,
     getWinStats,
   } = window.dashboardData;
-  const players = getPlayers();
   const categoryScores = getCategoryScores();
   const winStats = getWinStats();
   const bestScore = getBestScore();
@@ -40,15 +38,13 @@
   function renderCategoryBreakdown() {
     const categoryRows = categoryScores
       .map((category) => {
-        const bars = category.playerBarWidths
+        const segments = category.playerShares
           .map(
-            (width, index) => `
-              <span class="score-track">
-                <span
-                  class="score-track__fill"
-                  style="background-color: ${escapeHtml(players[index].color)}; width: ${width}%"
-                ></span>
-              </span>
+            (share) => `
+              <span
+                class="score-track__fill"
+                style="background-color: ${escapeHtml(share.color)}; width: ${share.percentage}%"
+              ></span>
             `,
           )
           .join("");
@@ -56,7 +52,9 @@
         return `
           <div class="category-row">
             <span class="category-row__name">${escapeHtml(category.name)}</span>
-            <div aria-hidden="true" class="category-row__bars">${bars}</div>
+            <div aria-hidden="true" class="category-row__bars">
+              <span class="score-track">${segments}</span>
+            </div>
             <span class="category-row__value">
               <strong>${formatPercent(category.sharePercent)}</strong>
               <small>${category.points} pts</small>
@@ -139,6 +137,9 @@
   }
 
   function renderBestResult() {
+    const bestScoreStyle = bestScore.playerColor
+      ? `style="color: ${escapeHtml(bestScore.playerColor)}"`
+      : "";
     const scoreRows = bestScore.categories
       .map(
         (category) => `
@@ -161,14 +162,14 @@
             Best score
           </h2>
           <div class="best-score">
-            <span class="best-score__number">${bestScore.total}</span>
+            <span class="best-score__number" ${bestScoreStyle}>${bestScore.total}</span>
             <span class="best-score__caption">POINTS</span>
           </div>
           <div class="best-score__divider"></div>
           <dl class="score-details">${scoreRows}</dl>
           <div class="score-total">
             <span>Total</span>
-            <strong>${bestScore.total}</strong>
+            <strong ${bestScoreStyle}>${bestScore.total}</strong>
           </div>
         </div>
       </section>

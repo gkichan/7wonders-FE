@@ -127,23 +127,19 @@ input {
   white-space: nowrap;
 }
 
-.category-row__bars {
-  display: grid;
-  gap: 4px;
-}
-
 .score-track {
-  display: block;
-  height: 4px;
+  display: flex;
+  width: 100%;
+  height: 8px;
   overflow: hidden;
-  border-radius: 1px;
+  border-radius: 4px;
   background: var(--track);
 }
 
 .score-track__fill {
   display: block;
   height: 100%;
-  border-radius: inherit;
+  flex: 0 0 auto;
 }
 
 .category-row__value {
@@ -437,10 +433,6 @@ input {
 
   .category-row__name {
     font-size: 11px;
-  }
-
-  .category-row__bars {
-    gap: 4px;
   }
 
   .category-row__value strong {
