@@ -2,8 +2,10 @@
   const {
     getBestScore,
     getCategoryScores,
+    getPlayers,
     getWinStats,
   } = window.dashboardData;
+  const players = getPlayers();
   const categoryScores = getCategoryScores();
   const winStats = getWinStats();
   const bestScore = getBestScore();
@@ -40,10 +42,10 @@
       .map((category) => {
         const segments = category.playerShares
           .map(
-            (share) => `
+            (share, index) => `
               <span
                 class="score-track__fill"
-                style="background-color: ${escapeHtml(share.color)}; width: ${share.percentage}%"
+                style="background-color: ${escapeHtml(players[index].color)}; width: ${share.percentage}%"
               ></span>
             `,
           )
@@ -169,7 +171,7 @@
           <dl class="score-details">${scoreRows}</dl>
           <div class="score-total">
             <span>Total</span>
-            <strong ${bestScoreStyle}>${bestScore.total}</strong>
+            <strong>${bestScore.total}</strong>
           </div>
         </div>
       </section>

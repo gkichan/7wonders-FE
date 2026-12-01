@@ -27,10 +27,10 @@
 
   function getPlayers() {
     return [
-      { id: "eugene", name: "Eugene", color: "#ad3c36" },
-      { id: "viktor", name: "Viktor", color: "#326d9c" },
-      { id: "karina", name: "Karina", color: "#39744d" },
-      { id: "kostia", name: "Kostia", color: "#414447" },
+      { id: "eugene", name: "Eugene", color: "#DF8B79" },
+      { id: "viktor", name: "Viktor", color: "#629bc3" },
+      { id: "karina", name: "Karina", color: "#91BA91" },
+      { id: "kostia", name: "Kostia", color: "#a4abad" },
     ];
   }
 

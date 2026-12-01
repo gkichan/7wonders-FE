@@ -1,7 +1,7 @@
 :root {
   font-family: Arial, sans-serif;
-  color: #263638;
-  background: #142c32;
+  color: var(--text);
+  background: var(--background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -9,12 +9,13 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --page-gold: #e2c28a;
-  --panel: #f6f0e3;
-  --panel-border: #ba9457;
-  --panel-inset: #d9ccb3;
-  --muted: #6e6a5e;
-  --track: #e8e0cf;
+  --background: #142C32;
+  --panel: #233C40;
+  --text: #E4DDCC;
+  --panel-border: #827858;
+  --panel-inset: rgb(130 120 88 / 45%);
+  --muted: #B9B3A1;
+  --track: #314B4F;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -27,7 +28,7 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: #142c32;
+  background: var(--background);
 }
 
 button,
@@ -42,7 +43,7 @@ input {
 
 .page-title {
   margin: 0;
-  color: var(--page-gold);
+  color: var(--text);
   font-family: Georgia, serif;
   font-size: 48px;
   font-weight: 400;
@@ -53,7 +54,7 @@ input {
 .page-header__rule {
   height: 1px;
   margin-top: 24px;
-  background: #5d6254;
+  background: var(--panel-border);
 }
 
 .dashboard-grid {
@@ -100,7 +101,7 @@ input {
 
 .panel__title {
   margin: 0;
-  color: #263638;
+  color: var(--text);
   font-family: Georgia, serif;
   font-size: 24px;
   font-weight: 400;
@@ -151,7 +152,7 @@ input {
 }
 
 .category-row__value strong {
-  color: #263638;
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
 }
@@ -173,8 +174,8 @@ input {
   margin-top: -4px;
   padding: var(--space-1) var(--space-2);
   border-radius: 3px;
-  background: #e8dcc4;
-  color: #74572d;
+  background: var(--track);
+  color: var(--text);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -247,6 +248,7 @@ input {
   font-weight: 700;
   transform: translateX(-50%);
   white-space: nowrap;
+  color: var(--text);
 }
 
 .win-bar {
@@ -296,7 +298,7 @@ input {
   top: calc(100% + var(--space-2));
   left: 0;
   width: 100%;
-  color: #263638;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
   text-align: center;
@@ -327,7 +329,7 @@ input {
 }
 
 .best-score__number {
-  color: #ad3c36;
+  color: var(--text);
   font-family: Georgia, serif;
   font-size: 64px;
   line-height: 1;
@@ -355,7 +357,7 @@ input {
   gap: 16px;
   padding-block: var(--space-1);
   border-bottom: 1px solid var(--panel-inset);
-  color: #263638;
+  color: var(--text);
   font-size: 12px;
 }
 
@@ -373,13 +375,13 @@ input {
   align-items: center;
   justify-content: space-between;
   margin-top: var(--space-2);
-  color: #263638;
+  color: var(--text);
   font-size: 13px;
   font-weight: 600;
 }
 
 .score-total strong {
-  color: #ad3c36;
+  color: var(--text);
   font-family: Georgia, serif;
   font-size: 22px;
 }
