@@ -37,6 +37,80 @@
     return `${value} ${value === 1 ? "win" : "wins"}`;
   }
 
+  const categoryIcons = {
+    Wonder: `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="15 5 64 60">
+        <polygon points="46,7 77,49 49,63 17,50" fill="#F0C574" stroke="#525052" stroke-width="2.5" stroke-linejoin="round" />
+      </svg>
+    `,
+    Coins: `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 0 100 70">
+        <circle cx="47" cy="35" r="30" fill="#FABF46" stroke="#525052" stroke-width="2.5" />
+      </svg>
+    `,
+    Military: `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 8 91 51">
+        <path d="M 15,13 L 18,10 L 26,10 L 29,13 L 38,13 Q 41,13 41,16 L 42,28 L 40,30 L 41,54 Q 41,57 38,57 L 6,57 Q 3,57 3,54 L 4,30 L 2,28 L 3,16 Q 3,13 6,13 Z" fill="#DF4C55" stroke="#525052" stroke-width="2.3" stroke-linejoin="round" />
+        <polygon points="60,13 77,13 89,25 89,45 77,57 60,57 47,45 47,25" fill="#DF4C55" stroke="#525052" stroke-width="2.3" stroke-linejoin="round" />
+      </svg>
+    `,
+    "Blue Cards": `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 0 100 70">
+        <defs>
+          <radialGradient id="blueGrad" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#36A8D7" />
+            <stop offset="100%" stop-color="#3388B0" />
+          </radialGradient>
+        </defs>
+        <rect width="100" height="70" fill="url(#blueGrad)" />
+        <rect x="40" y="15" width="13" height="39" fill="#C3DFF2" stroke="#5E6E78" stroke-width="2" />
+      </svg>
+    `,
+    "Yellow Cards": `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 0 100 70">
+        <defs>
+          <radialGradient id="orangeGrad" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#F8BA46" />
+            <stop offset="100%" stop-color="#E2A049" />
+          </radialGradient>
+        </defs>
+        <rect width="100" height="70" fill="url(#orangeGrad)" />
+        <circle cx="47" cy="35" r="15.5" fill="#FEE8C4" stroke="#7A6D5B" stroke-width="2" />
+      </svg>
+    `,
+    Science: `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 0 100 70">
+        <defs>
+          <radialGradient id="greenGrad" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#6EB171" />
+            <stop offset="100%" stop-color="#4D8E5C" />
+          </radialGradient>
+        </defs>
+        <rect width="100" height="70" fill="url(#greenGrad)" />
+        <polygon points="46,16 62,53 31,53" fill="#D1E4CD" stroke="#5B6E5C" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    `,
+    "Purple Cards": `
+      <svg aria-hidden="true" class="category-row__icon" focusable="false" viewBox="0 0 100 70">
+        <defs>
+          <radialGradient id="purpleGrad" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#8A82BB" />
+            <stop offset="100%" stop-color="#7468AE" />
+          </radialGradient>
+        </defs>
+        <rect width="100" height="70" fill="url(#purpleGrad)" />
+        <polygon points="46,16 51,29 65,29 54,38 58,52 46,43 35,52 39,38 28,29 42,29" fill="#D2D0E7" stroke="#68647A" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    `,
+  };
+
+  function renderCategoryIcon(categoryName, className, idPrefix) {
+    return categoryIcons[categoryName]
+      .replace("category-row__icon", className)
+      .replace(/\bid="([^"]+)"/g, `id="${idPrefix}-$1"`)
+      .replace(/url\(#([^)]+)\)/g, `url(#${idPrefix}-$1)`);
+  }
+
   function renderCategoryBreakdown() {
     const categoryRows = categoryScores
       .map((category) => {
@@ -55,7 +129,10 @@
 
         return `
           <div class="category-row">
-            <span class="category-row__name">${escapeHtml(category.name)}</span>
+            <span class="category-row__name">
+              ${renderCategoryIcon(category.name, "category-row__icon", "category")}
+              <span>${escapeHtml(category.name)}</span>
+            </span>
             <div aria-hidden="true" class="category-row__bars">${bars}</div>
             <span class="category-row__value">
               <strong>${formatPercent(category.sharePercent)}</strong>
@@ -146,7 +223,12 @@
       .map(
         (category) => `
           <div class="score-details__row">
-            <dt>${escapeHtml(category.name)}</dt>
+            <dt>
+              <span class="score-details__label">
+                ${renderCategoryIcon(category.name, "score-details__icon", "best-score")}
+                <span>${escapeHtml(category.name)}</span>
+              </span>
+            </dt>
             <dd>${category.points}</dd>
           </div>
         `,
