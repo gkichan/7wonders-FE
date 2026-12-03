@@ -81,16 +81,21 @@
           return total + getCategoryPoints(playerResult, category.field);
         }, 0),
       );
+      const positivePlayerPoints = playerPoints.map((value) => Math.max(value, 0));
+      const positivePoints = positivePlayerPoints.reduce(
+        (total, value) => total + value,
+        0,
+      );
       return {
         name: category.name,
         sharePercent:
           totalPoints === 0 ? 0 : roundToOneDecimal((points / totalPoints) * 100),
         points,
-        playerBars: playerPoints.map((value, index) => ({
+        playerBars: positivePlayerPoints.map((value, index) => ({
           id: players[index].id,
           name: players[index].name,
           color: players[index].color,
-          percentage: points === 0 ? 0 : (value / points) * 100,
+          percentage: positivePoints === 0 ? 0 : (value / positivePoints) * 100,
         })),
       };
     }).sort((first, second) => second.points - first.points);
