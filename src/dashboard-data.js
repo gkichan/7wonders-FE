@@ -166,6 +166,50 @@
     };
   }
 
+  function getWonderStats() {
+    const players = getPlayers();
+    const statsByWonder = new Map(
+      window.dashboardWonderBoards.map((name) => [
+        name,
+        { name, wins: 0, gamesPlayed: 0 },
+      ]),
+    );
+
+    games.forEach((game) => {
+      const gameResults = getGameResults(game, players);
+      const winners = new Set(
+        getGameWinners(gameResults).map(({ player }) => player.id),
+      );
+
+      game.forEach((playerResult) => {
+        const stats = statsByWonder.get(playerResult.wonderBoard);
+        const player = players.find(
+          (candidate) => candidate.name === playerResult.playerName,
+        );
+
+        if (!stats || !player) {
+          return;
+        }
+
+        stats.gamesPlayed += 1;
+        if (winners.has(player.id)) {
+          stats.wins += 1;
+        }
+      });
+    });
+
+    return Array.from(statsByWonder.values())
+      .map((stats) => ({
+        ...stats,
+        winPercent:
+          stats.gamesPlayed === 0
+            ? 0
+            : roundToOneDecimal((stats.wins / stats.gamesPlayed) * 100),
+      }))
+      .filter((stats) => stats.gamesPlayed > 0)
+      .sort((first, second) => second.winPercent - first.winPercent);
+  }
+
   function getLastGames() {
     const players = getWinStats().players;
     const recentGames = games.slice(-3).reverse().map((game) => {
@@ -215,6 +259,7 @@
     getPlayers,
     getCategoryScores,
     getWinStats,
+    getWonderStats,
     getLastGames,
     getBestScore,
   };

@@ -4,9 +4,11 @@
     getCategoryScores,
     getLastGames,
     getWinStats,
+    getWonderStats,
   } = window.dashboardData;
   const categoryScores = getCategoryScores();
   const winStats = getWinStats();
+  const wonderStats = getWonderStats();
   const lastGames = getLastGames();
   const bestScore = getBestScore();
   const appRoot = document.getElementById("app");
@@ -215,6 +217,66 @@
     `;
   }
 
+  function renderWonderStats() {
+    const wonderBars = wonderStats
+      .map((wonder) => {
+        const [name, side] = wonder.name.match(/^(.*) (Day|Night)$/).slice(1);
+
+        return `
+          <div
+            aria-label="${escapeHtml(wonder.name)}: ${wonder.winPercent}% win rate, ${wonder.wins} ${wonder.wins === 1 ? "win" : "wins"} in ${wonder.gamesPlayed} games"
+            class="wonder-bar-group"
+            role="listitem"
+          >
+            <div class="wonder-bar-area">
+              <span
+                class="wonder-bar-area__value"
+                style="bottom: calc(${wonder.winPercent}% + 8px)"
+              >${wonder.winPercent}%</span>
+              <span
+                aria-hidden="true"
+                class="wonder-bar"
+                style="height: ${wonder.winPercent}%"
+              >
+                <span class="win-bar__flutes"></span>
+              </span>
+            </div>
+            <span class="wonder-bar-group__name">
+              <span>${escapeHtml(name)}</span>
+              <small>${escapeHtml(side)}</small>
+            </span>
+            <span class="wonder-bar-group__wins">${wonder.wins} / ${wonder.gamesPlayed}</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <section
+        aria-labelledby="wonder-stats-title"
+        class="panel wonder-panel"
+      >
+        <div class="panel__content">
+          <div class="panel-heading">
+            <h2 class="panel__title" id="wonder-stats-title">Win rate by wonder</h2>
+          </div>
+          <div class="wonder-chart-scroll">
+            <div class="wonder-chart">
+              <div aria-hidden="true" class="wonder-chart__grid">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div aria-label="Win rate by wonder board" class="wonder-chart__bars" role="list">
+                ${wonderBars}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderBestResult() {
     const bestScoreStyle = bestScore.playerColor
       ? `style="color: ${escapeHtml(bestScore.playerColor)}"`
@@ -310,10 +372,9 @@
       <div class="dashboard-grid">
         ${renderCategoryBreakdown()}
         ${renderWinShare()}
-        <div class="summary-column">
-          ${renderBestResult()}
-          ${renderLastGames()}
-        </div>
+        ${renderBestResult()}
+        ${renderWonderStats()}
+        ${renderLastGames()}
       </div>
     </main>
   `;

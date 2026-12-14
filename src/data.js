@@ -10,6 +10,10 @@ const WonderBoard = {
   Rhodos: { Day: "Rhodos Day", Night: "Rhodos Night" },
 };
 
+window.dashboardWonderBoards = Object.values(WonderBoard).flatMap((sides) =>
+  Object.values(sides),
+);
+
 function createGame(rows) {
   return rows.map(
     ([

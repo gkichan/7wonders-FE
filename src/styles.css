@@ -60,14 +60,11 @@ input {
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.5fr 2fr 1.5fr;
+  grid-template-areas:
+    "category wins best"
+    "wonders wonders last";
   gap: var(--space-3);
-  margin-top: 52px;
-}
-
-.summary-column {
-  display: grid;
-  min-width: 0;
-  gap: var(--space-3);
+  margin-top: 8px;
 }
 
 .panel {
@@ -78,6 +75,26 @@ input {
   border-radius: 6px;
   background: var(--panel);
   box-shadow: 0 12px 24px rgb(0 0 0 / 18%);
+}
+
+.category-panel {
+  grid-area: category;
+}
+
+.wins-panel {
+  grid-area: wins;
+}
+
+.best-panel {
+  grid-area: best;
+}
+
+.wonder-panel {
+  grid-area: wonders;
+}
+
+.last-games-panel {
+  grid-area: last;
 }
 
 .panel::before {
@@ -102,7 +119,7 @@ input {
 .panel__content {
   position: relative;
   z-index: 2;
-  padding: var(--space-3);
+  padding: var(--space-2);
 }
 
 .panel__title {
@@ -116,8 +133,7 @@ input {
 
 .category-list {
   display: grid;
-  gap: var(--space-1);
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
 }
 
 .category-row {
@@ -125,7 +141,7 @@ input {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.75fr) minmax(58px, 0.7fr);
   align-items: center;
   column-gap: var(--space-1);
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
 }
 
 .category-row__name {
@@ -220,7 +236,7 @@ input {
 .chart-main {
   position: relative;
   min-width: 0;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4.5 / 2;
 }
 
 .chart-grid {
@@ -329,6 +345,110 @@ input {
 .win-bar-group__wins {
   position: absolute;
   top: calc(100% + 32px);
+  left: 0;
+  width: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.wonder-chart-scroll {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+  scrollbar-color: var(--panel-border) var(--track);
+  scrollbar-width: thin;
+}
+
+.wonder-chart {
+  position: relative;
+  min-width: 1150px;
+  height: 190px;
+  padding-bottom: 48px;
+}
+
+.wonder-chart__grid {
+  position: absolute;
+  inset: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.wonder-chart__grid span {
+  height: 1px;
+  background: var(--panel-inset);
+}
+
+.wonder-chart__bars {
+  position: absolute;
+  inset: 0 0 48px;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wonder-bar-group {
+  position: relative;
+  min-width: 0;
+}
+
+.wonder-bar-area {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 42%;
+  min-width: 16px;
+  background: var(--track);
+  border-radius: 8px 8px 0 0;
+  transform: translateX(-50%);
+}
+
+.wonder-bar-area__value {
+  position: absolute;
+  left: 50%;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.wonder-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  background: #91BA91;
+}
+
+.wonder-bar-group__name {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 88px;
+  color: var(--text);
+  font-size: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.wonder-bar-group__name small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wonder-bar-group__wins {
+  position: absolute;
+  top: calc(100% + 34px);
   left: 0;
   width: 100%;
   color: var(--muted);
@@ -447,10 +567,11 @@ input {
 @media (max-width: 1100px) {
   .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .category-panel {
-    grid-column: 1 / -1;
+    grid-template-areas:
+      "category category"
+      "wins best"
+      "wonders wonders"
+      "last last";
   }
 
   .category-row {
@@ -465,16 +586,14 @@ input {
 
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "category"
+      "wins"
+      "best"
+      "wonders"
+      "last";
     gap: var(--space-2);
     margin-top: var(--space-2);
-  }
-
-  .summary-column {
-    gap: var(--space-2);
-  }
-
-  .category-panel {
-    grid-column: auto;
   }
 
   .panel__content {
@@ -513,6 +632,10 @@ input {
     margin-top: var(--space-2);
   }
 
+  .wonder-chart-scroll {
+    margin-top: var(--space-2);
+  }
+
   .chart-main {
     aspect-ratio: 1 / 1;
   }
@@ -528,6 +651,10 @@ input {
   .win-bar-group__wins {
     top: calc(100% + 32px);
     font-size: 9px;
+  }
+
+  .wonder-chart {
+    min-width: 1150px;
   }
 
   .best-score__number {
