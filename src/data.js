@@ -1,5 +1,15 @@
 const games = [];
 
+const WonderBoard = {
+  Alexandria: { Day: "Alexandria Day", Night: "Alexandria Night" },
+  Babylon: { Day: "Babylon Day", Night: "Babylon Night" },
+  Ephesos: { Day: "Ephesos Day", Night: "Ephesos Night" },
+  Gizah: { Day: "Gizah Day", Night: "Gizah Night" },
+  Halikarnassos: { Day: "Halikarnassos Day", Night: "Halikarnassos Night" },
+  Olympia: { Day: "Olympia Day", Night: "Olympia Night" },
+  Rhodos: { Day: "Rhodos Day", Night: "Rhodos Night" },
+};
+
 function createGame(rows) {
   return rows.map(
     ([
@@ -11,6 +21,7 @@ function createGame(rows) {
       yellowCards,
       science,
       purpleCards,
+      wonderBoard,
     ]) => ({
       playerName,
       wonders,
@@ -20,6 +31,7 @@ function createGame(rows) {
       yellowCards,
       science,
       purpleCards,
+      ...(wonderBoard === undefined ? {} : { wonderBoard }),
     }),
   );
 }
@@ -126,18 +138,54 @@ games.push(  createGame([
     ['Karina', 20, 7, -3, 4, 4, 0, 0],
     ['Eugene', 7, 2, 12, 22, 0, 7, 0],
   ]),
-  // createGame([
-  //   ['Kostia', '', 10, 11, 7, 3, 7, 0, 0],
-  //   ['Viktor', '', 10, 3, 15, 15, 5, 0, 9],
-  //   ['Karina', '', 15, 4, 8, 11, 0, 0, 0],
-  //   ['Eugene', '', 10, 1, -6, 14, 0, 7, 0],
-  // ]),
-  // createGame([
-  //   ['Kostia', '', 3, 3, 1, 18, 4, 8, 0],
-  //   ['Viktor', '', 7, 3, 8, 13, 4, 0, 12],
-  //   ['Karina', '', 20, 7, 15, 4, 0, 0, 8],
-  //   ['Eugene', '', 10, 4, 0, 27, 2, 7, 0],
-  // ]),
+  createGame([
+    ['Kostia', 10, 11, 7, 3, 7, 0, 0, WonderBoard.Ephesos.Night],
+    ['Viktor', 10, 3, 15, 15, 5, 0, 9, WonderBoard.Rhodos.Day],
+    ['Karina', 15, 4, 8, 11, 0, 0, 0, WonderBoard.Gizah.Day],
+    ['Eugene', 10, 1, -6, 14, 0, 7, 0, WonderBoard.Babylon.Day],
+  ]),
+  createGame([
+    ['Kostia', 3, 3, 1, 18, 4, 8, 0, WonderBoard.Babylon.Day],
+    ['Viktor', 7, 3, 8, 13, 4, 0, 12, WonderBoard.Rhodos.Night],
+    ['Karina', 20, 7, 15, 4, 0, 0, 8, WonderBoard.Gizah.Night],
+    ['Eugene', 10, 4, 0, 27, 2, 7, 0, WonderBoard.Ephesos.Night],
+  ]),
+  createGame([
+    ['Kostia', 10, 8, 3, 6, 8, 0, 7, WonderBoard.Alexandria.Day],
+    ['Viktor', 7, 3, 8, 7, 0, 25, 0, WonderBoard.Gizah.Day],
+    ['Karina', 10, 4, 11, 13, 0, 9, 0, WonderBoard.Ephesos.Day],
+    ['Eugene', 7, 3, 8, 7, 0, 25, 0, WonderBoard.Rhodos.Day],
+  ]),
+  createGame([
+    ['Kostia', 5, 5, 12, 19, 0, 0, 7, WonderBoard.Ephesos.Night],
+    ['Viktor', 15, 2, 0, 16, 4, 0, 7, WonderBoard.Gizah.Day],
+    ['Karina', 10, 2, 18, 6, 0, 9, 0, WonderBoard.Alexandria.Day],
+    ['Eugene', 3, 6, -5, 10, 0, 33, 0, WonderBoard.Babylon.Day],
+  ]),
+  createGame([
+    ['Kostia', 10, 5, 8, 9, 9, 0, 0, WonderBoard.Alexandria.Day],
+    ['Viktor', 10, 0, 14, 18, 3, 0, 7, WonderBoard.Rhodos.Day],
+    ['Karina', 10, 2, 8, 0, 0, 40, 8, WonderBoard.Babylon.Day],
+    ['Eugene', 20, 8,-6, 21, 4, 1, 5, WonderBoard.Gizah.Night],
+  ]),
+  createGame([
+    ['Kostia', 20, 8, 5, 8, 4, 0, 0, WonderBoard.Gizah.Night],
+    ['Viktor', 10, 2, 8, 0, 4, 16, 6, WonderBoard.Babylon.Day],
+    ['Karina', 10, 7, 13, 9, 5, 0, 7, WonderBoard.Rhodos.Day],
+    ['Eugene', 5, 2,-3, 24, 0, 16, 0, WonderBoard.Ephesos.Night],
+  ]),
+  createGame([
+    ['Kostia', 0, 3,-6, 5, 2, 23, 0, WonderBoard.Babylon.Day],
+    ['Viktor', 3, 2, 18, 17, 2, 9, 0, WonderBoard.Alexandria.Day],
+    ['Karina', 10, 1,-6, 6, 0, 26, 7, WonderBoard.Ephesos.Night],
+    ['Eugene', 7, 5, 18, 32, 0, 0, 3, WonderBoard.Rhodos.Night],
+  ]),
+  createGame([
+    ['Kostia', 3, 8, 6, 19, 4, 0, 8, WonderBoard.Ephesos.Day],
+    ['Viktor', 10, 3, 5, 12, 8, 0, 0, WonderBoard.Rhodos.Day],
+    ['Karina', 7, 1, 18, 10, 3, 0, 7, WonderBoard.Alexandria.Night],
+    ['Eugene', 20, 2,-5, 21, 0, 8, 0, WonderBoard.Gizah.Night],
+  ]),
 );
 
 // wonders, coins, military, blue, yellow, science, purple,
