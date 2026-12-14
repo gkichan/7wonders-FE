@@ -24,7 +24,36 @@ function createGame(rows) {
   );
 }
 
-games.push(
+games.push(  createGame([
+    ['Kostia', 5, 11, 1, 0, 0, 7, 0],
+    ['Viktor', 8, 1, 2, 23, 0, 0, 0],
+    ['Karina', 0, 1, 4, 9, 0, 18, 0],
+    ['Eugene', 10, 5, 17, 8, 13, 0, 0],
+  ]),
+  createGame([
+    ['Kostia', 3, 5, 16, 4, 3, 9, 0],
+    ['Viktor', 13, 5, -5, 21, 5, 0, 7],
+    ['Karina', 10, 4, 18, 4, 7, 4, 7],
+    ['Eugene', 0, 1, -6, 15, 4, 23, 0],
+  ]),
+  createGame([
+    ['Kostia', 10, 5, 16, 17, 6, 0, 0],
+    ['Viktor', 10, 3, -2, 13, 3, 1, 6],
+    ['Karina', 10, 2, 16, 10, 0, 1, 7],
+    ['Eugene', 7, 8, -6, 6, 6, 7, 9],
+  ]),
+  createGame([
+    ['Kostia', 10, 6, 2, 12, 0, 1, 0],
+    ['Viktor', 7, 3, -4, 25, 0, 7, 6],
+    ['Karina', 3, 2, 7, 0, 0, 23, 0],
+    ['Eugene', 7, 9, 17, 19, 4, 0, 0],
+  ]),
+  createGame([
+    ['Kostia', 10, 5, 18, 9, 11, 0, 0],
+    ['Viktor', 3, 4, -5, 13, 0, 16, 0],
+    ['Karina', 15, 0, 17, 12, 4, 0, 19],
+    ['Eugene', 0, 6, -6, 13, 4, 27, 0],
+  ]),
   createGame([
     ['Kostia', 3, 6, 5, 9, 0, 1, 16],
     ['Viktor', 10, 4, 9, 19, 9, 0, 0],
@@ -37,7 +66,6 @@ games.push(
     ['Karina', 3, 13, 2, 0, 0, 17, 0],
     ['Eugene', 10, 0, -3, 38, 0, 2, 0],
   ]),
-  /// 3 persons game skipped
   createGame([
     ['Kostia', 15, 5, 13, 6, 5, 0, 0],
     ['Viktor', 10, 1, 2, 12, 3, 0, 13],
@@ -98,6 +126,18 @@ games.push(
     ['Karina', 20, 7, -3, 4, 4, 0, 0],
     ['Eugene', 7, 2, 12, 22, 0, 7, 0],
   ]),
+  // createGame([
+  //   ['Kostia', '', 10, 11, 7, 3, 7, 0, 0],
+  //   ['Viktor', '', 10, 3, 15, 15, 5, 0, 9],
+  //   ['Karina', '', 15, 4, 8, 11, 0, 0, 0],
+  //   ['Eugene', '', 10, 1, -6, 14, 0, 7, 0],
+  // ]),
+  // createGame([
+  //   ['Kostia', '', 3, 3, 1, 18, 4, 8, 0],
+  //   ['Viktor', '', 7, 3, 8, 13, 4, 0, 12],
+  //   ['Karina', '', 20, 7, 15, 4, 0, 0, 8],
+  //   ['Eugene', '', 10, 4, 0, 27, 2, 7, 0],
+  // ]),
 );
 
 // wonders, coins, military, blue, yellow, science, purple,
