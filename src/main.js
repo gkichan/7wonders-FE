@@ -243,7 +243,14 @@
             </div>
             <span class="wonder-bar-group__name">
               <span>${escapeHtml(name)}</span>
-              <small>${escapeHtml(side)}</small>
+              <svg
+                aria-hidden="true"
+                class="wonder-bar-group__side-icon"
+                focusable="false"
+                viewBox="0 0 200 200"
+              >
+                <use href="#wonder-${side.toLowerCase()}-icon"></use>
+              </svg>
             </span>
             <span class="wonder-bar-group__wins">${wonder.wins} / ${wonder.gamesPlayed}</span>
           </div>
