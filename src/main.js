@@ -285,8 +285,23 @@
   }
 
   function renderBestResult() {
-    const bestScoreStyle = bestScore.playerColor
-      ? `style="color: ${escapeHtml(bestScore.playerColor)}"`
+    const wonderBoardMatch = bestScore.wonderBoard
+      ? bestScore.wonderBoard.match(/^(.*) (Day|Night)$/)
+      : null;
+    const wonderBoard = wonderBoardMatch
+      ? `
+          <div class="best-score__wonder">
+            <span class="best-score__wonder-name">${escapeHtml(wonderBoardMatch[1])}</span>
+            <svg
+              aria-hidden="true"
+              class="best-score__wonder-icon"
+              focusable="false"
+              viewBox="0 0 200 200"
+            >
+              <use href="#wonder-${wonderBoardMatch[2].toLowerCase()}-icon"></use>
+            </svg>
+          </div>
+        `
       : "";
     const scoreRows = bestScore.categories
       .map(
@@ -315,8 +330,10 @@
             Best score
           </h2>
           <div class="best-score">
-            <span class="best-score__number" ${bestScoreStyle}>${bestScore.total}</span>
-            <span class="best-score__caption">POINTS</span>
+            ${wonderBoard}
+            <div class="best-score__total">
+              <span class="best-score__number">${bestScore.total}</span>
+            </div>
           </div>
           <div class="best-score__divider"></div>
           <dl class="score-details">${scoreRows}</dl>

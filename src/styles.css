@@ -1,5 +1,5 @@
 :root {
-  font-family: Arial, sans-serif;
+  font-family: Georgia, serif;
   color: var(--text);
   background: var(--background);
   font-synthesis: none;
@@ -44,7 +44,6 @@ input {
 .page-title {
   margin: 0;
   color: var(--text);
-  font-family: Georgia, serif;
   font-size: 48px;
   font-weight: 400;
   line-height: 1;
@@ -132,7 +131,6 @@ input {
 .panel__title {
   margin: 0;
   color: var(--text);
-  font-family: Georgia, serif;
   font-size: 24px;
   font-weight: 400;
   line-height: 1.35;
@@ -287,7 +285,6 @@ input {
 .win-bar-area__value {
   position: absolute;
   left: 50%;
-  font-family: Georgia, serif;
   font-size: 20px;
   font-weight: 700;
   transform: translateX(-50%);
@@ -417,7 +414,6 @@ input {
   position: absolute;
   left: 50%;
   color: var(--text);
-  font-family: Georgia, serif;
   font-size: 14px;
   font-weight: 700;
   transform: translateX(-50%);
@@ -474,22 +470,46 @@ input {
 
 .best-score {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-1);
   margin: var(--space-1) 0 var(--space-2) var(--space-2);
 }
 
-.best-score__number {
-  color: var(--text);
-  font-family: Georgia, serif;
-  font-size: 52px;
-  line-height: 1;
+.best-score__wonder {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-1);
+  color: #91BA91;
 }
 
-.best-score__caption {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
+.best-score__wonder-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.best-score__wonder-icon {
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.best-score__total {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: #91BA91;
+}
+
+.best-score__number {
+  color: inherit;
+  font-size: 40px;
+  line-height: 1;
 }
 
 .best-score__divider {

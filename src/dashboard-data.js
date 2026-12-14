@@ -240,14 +240,10 @@
       }
       return best;
     }, null);
-    const bestPlayer = bestResult
-      ? getPlayers().find((player) => player.name === bestResult.playerName)
-      : null;
-
     return {
       total: getTotalScore(bestResult),
       playerName: bestResult ? bestResult.playerName : null,
-      playerColor: bestPlayer ? bestPlayer.color : null,
+      wonderBoard: bestResult ? bestResult.wonderBoard || null : null,
       categories: categories.map((category) => ({
         name: category.name,
         points: getCategoryPoints(bestResult, category.field),
